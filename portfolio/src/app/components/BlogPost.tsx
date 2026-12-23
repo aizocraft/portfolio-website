@@ -1,10 +1,18 @@
 import { ArrowLeft } from "lucide-react";
+import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router";
 import { blogPosts } from "./blogPosts";
 
 export function BlogPost() {
   const { slug } = useParams();
   const post = blogPosts.find((entry) => entry.slug === slug);
+
+  useEffect(() => {
+    document.title = post ? `${post.title} | Blog` : "Blog | Isaac Kariuki";
+    return () => {
+      document.title = "Isaac Kariuki";
+    };
+  }, [post]);
 
   if (!post) {
     return <Navigate to="/blog" replace />;

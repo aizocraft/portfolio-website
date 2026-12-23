@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
@@ -10,6 +10,13 @@ export function Blog() {
   const visiblePosts = activeCategory === "All"
     ? blogPosts
     : blogPosts.filter((post) => post.category === activeCategory);
+
+  useEffect(() => {
+    document.title = "Blog | Isaac Kariuki";
+    return () => {
+      document.title = "Isaac Kariuki";
+    };
+  }, []);
 
   return (
     <main className="min-h-screen bg-white px-4 pb-20 pt-32 text-[#222222] dark:bg-[#222222] dark:text-white sm:px-6 lg:px-8">
