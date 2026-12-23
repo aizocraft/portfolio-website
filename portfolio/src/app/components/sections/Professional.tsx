@@ -18,21 +18,19 @@ interface Experience {
 }
 
 const experiences: Experience[] = [
- // {
-   // id: 1,
-  //  company: "Codveda Solutions",
-   // role: "Intern Software Engineer",
-//    period: "Feb 2026 – PRESENT",
-  //  location: "Remote",
-    //achievements: [
-   //   
-     // "django development",
- //     "React development",
-//      "AI development"
- //   ],
- //   link: "https://aizocraft.com",
-  //  highlight: true
- // },
+  {
+    id: 1,
+    company: "Future Kenya",
+    role: "I.T Support",
+    period: "Present",
+    location: "Kenya",
+    achievements: [
+      "Support Acumatica ERP integration and customization",
+      "Develop and maintain solutions using C# and .NET",
+      "Manage network infrastructure and server administration"
+    ],
+    highlight: true
+  },
   {
     id: 2,
     company: "Embu Level 5 Hospital",
