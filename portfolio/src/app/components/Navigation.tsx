@@ -1,8 +1,11 @@
 import { useState, useEffect, useCallback } from "react";
-import { Menu, X,  Moon, Sun, Home, User, Code, FolderGit2, Mail, Sparkles } from "lucide-react";
+import { useLocation, useNavigate } from "react-router";
+import { Menu, X, Moon, Sun, Home, User, Code, FolderGit2, Mail, Sparkles, BookOpen } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 export function Navigation() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -77,14 +80,46 @@ export function Navigation() {
       
       setActiveSection(id);
       setIsMobileMenuOpen(false);
+    } else if (location.pathname !== "/") {
+      navigate("/", { state: { scrollTo: id } });
+      setIsMobileMenuOpen(false);
     }
-  }, []);
+  }, [location.pathname, navigate]);
+
+  useEffect(() => {
+    const pendingScroll = (location.state as { scrollTo?: string } | null)?.scrollTo;
+    if (location.pathname !== "/" || !pendingScroll) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const element = document.getElementById(pendingScroll);
+      if (element) {
+        window.scrollTo({
+          top: element.offsetTop - 80,
+          behavior: "smooth",
+        });
+        setActiveSection(pendingScroll);
+      }
+      navigate("/", { replace: true, state: null });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.state, navigate]);
+
+  const handleNavItemClick = (id: string) => {
+    if (id === "blog") {
+      navigate("/blog");
+      setIsMobileMenuOpen(false);
+    } else {
+      scrollToSection(id);
+    }
+  };
 
   const navItems = [
     { label: "Home", id: "home", icon: Home },
     { label: "About", id: "about", icon: User },
     { label: "Skills", id: "skills", icon: Code },
     { label: "Projects", id: "projects", icon: FolderGit2 },
+    { label: "Blog", id: "blog", icon: BookOpen },
     { label: "Contact", id: "contact", icon: Mail },
   ];
 
@@ -150,13 +185,15 @@ export function Navigation() {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-1 lg:gap-2">
               {navItems.map((item) => {
-                const isActive = activeSection === item.id;
+                const isActive = item.id === "blog"
+                  ? location.pathname === "/blog"
+                  : location.pathname === "/" && activeSection === item.id;
                 const Icon = item.icon;
                 
                 return (
                   <motion.button
                     key={item.id}
-                    onClick={() => scrollToSection(item.id)}
+                    onClick={() => handleNavItemClick(item.id)}
                     onMouseEnter={() => setIsHovered(item.id)}
                     onMouseLeave={() => setIsHovered(null)}
                     className={`relative px-3 lg:px-4 py-2 rounded-lg transition-all duration-300 group ${
@@ -304,13 +341,15 @@ export function Navigation() {
             >
               <div className="px-4 py-4 space-y-2">
                 {navItems.map((item, index) => {
-                  const isActive = activeSection === item.id;
+                  const isActive = item.id === "blog"
+                    ? location.pathname === "/blog"
+                    : location.pathname === "/" && activeSection === item.id;
                   const Icon = item.icon;
                   
                   return (
                     <motion.button
                       key={item.id}
-                      onClick={() => scrollToSection(item.id)}
+                      onClick={() => handleNavItemClick(item.id)}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.05 }}

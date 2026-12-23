@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, Calendar, MapPin, ExternalLink, Award, Sparkles } from 'lucide-react';
+import { Briefcase, Calendar, MapPin, ExternalLink, Award } from 'lucide-react';
 import { motion } from 'motion/react';
 
 // ============================================
@@ -29,6 +29,7 @@ const experiences: Experience[] = [
       "Develop and maintain solutions using C# and .NET",
       "Manage network infrastructure and server administration"
     ],
+    link: "https://futurekenya.com",
     highlight: true
   },
   {
@@ -111,19 +112,6 @@ const TimelineCard: React.FC<TimelineCardProps> = ({ experience, side, index }) 
         onMouseLeave={() => setIsHovered(false)}
         whileHover={{ y: -5, transition: { duration: 0.3 } }}
       >
-        {/* Highlight badge with animation */}
-        {experience.highlight && (
-          <motion.div 
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", delay: 0.2 }}
-            className="absolute -top-3 left-6 bg-[#c2d8c4] text-[#222222] text-xs font-semibold px-3 py-1 rounded-full shadow-md flex items-center gap-1"
-          >
-            <Sparkles className="w-3 h-3" />
-            Current Position
-          </motion.div>
-        )}
-
         {/* Company header */}
         <div className="flex justify-between items-start mb-3">
           <div className="flex items-center gap-2">
